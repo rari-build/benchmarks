@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-15T22:00:18Z",
+  "rari": {
+    "success": true,
+    "duration_ms": 700.450166,
+    "bundle_size": "363.97 kB",
+    "chunk_count": 8,
+    "warnings": 0,
+    "errors": 0
+  },
+  "nextjs": {
+    "success": true,
+    "duration_ms": 1959.594,
+    "bundle_size": "580.00 kB",
+    "chunk_count": 8,
+    "warnings": 0,
+    "errors": 0
+  }
+}

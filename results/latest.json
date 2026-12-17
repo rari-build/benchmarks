@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-20T23:33:23Z",
+  "timestamp": "2026-12-15T22:02:16Z",
   "rari": {
     "Homepage (All Components)": {
-      "min": 0.071,
-      "max": 0.505,
-      "avg": 0.104,
-      "p50": 0.085,
-      "p95": 0.102,
-      "p99": 0.102,
-      "avgSize": 52279,
+      "min": 0.076,
+      "max": 0.461,
+      "avg": 0.119,
+      "p50": 0.102,
+      "p95": 0.142,
+      "p99": 0.142,
+      "avgSize": 51997,
       "errors": 0,
       "successRate": 100
     },
@@ -17,23 +17,23 @@
       "runs": 5,
       "successful": 5,
       "profile": {
-        "ttfb_ms": 1.01,
-        "firstContentChunk_ms": 117.559,
-        "lastByte_ms": 1019.714,
-        "chunks": 15,
+        "ttfb_ms": 0.925,
+        "firstContentChunk_ms": 112.411,
+        "lastByte_ms": 1016.609,
+        "chunks": 13,
         "resolvedCards": 10,
         "interChunkGap_ms": {
-          "mean": 72.65,
-          "p50": 0.109,
-          "p95": 400.085,
-          "max": 501.289
+          "mean": 84.81,
+          "p50": 0.691,
+          "p95": 402.804,
+          "max": 498.867
         },
-        "skeletonDuration_ms": 1018.565,
+        "skeletonDuration_ms": 1015.664,
         "progressiveBytes": {
-          "500ms": 20220,
-          "1000ms": 21881,
-          "2000ms": 36551,
-          "5000ms": 36551
+          "500ms": 19301,
+          "1000ms": 20844,
+          "2000ms": 22059,
+          "5000ms": 22059
         },
         "progressiveResolved": {
           "500ms": 5,
@@ -43,22 +43,22 @@
         }
       },
       "throughput": {
-        "req_s": 24.99,
-        "latency_avg_ms": 1033.605,
-        "latency_p95_ms": 1106.333,
+        "req_s": 25.0,
+        "latency_avg_ms": 1007.72,
+        "latency_p95_ms": 1015.481,
         "errors": 0
       }
     }
   },
   "nextjs": {
     "Homepage (All Components)": {
-      "min": 1.417,
-      "max": 1.871,
-      "avg": 1.491,
-      "p50": 1.457,
-      "p95": 1.567,
-      "p99": 1.567,
-      "avgSize": 32328,
+      "min": 1.211,
+      "max": 1.697,
+      "avg": 1.283,
+      "p50": 1.249,
+      "p95": 1.37,
+      "p99": 1.37,
+      "avgSize": 33233,
       "errors": 0,
       "successRate": 100
     },
@@ -67,23 +67,23 @@
       "runs": 5,
       "successful": 5,
       "profile": {
-        "ttfb_ms": 11.879,
-        "firstContentChunk_ms": 109.282,
-        "lastByte_ms": 1010.56,
-        "chunks": 10,
+        "ttfb_ms": 11.013,
+        "firstContentChunk_ms": 107.684,
+        "lastByte_ms": 1009.947,
+        "chunks": 11,
         "resolvedCards": 10,
         "interChunkGap_ms": {
-          "mean": 110.86,
-          "p50": 0.75,
-          "p95": 499.266,
-          "max": 499.266
+          "mean": 99.88,
+          "p50": 0.661,
+          "p95": 500.083,
+          "max": 500.083
         },
-        "skeletonDuration_ms": 997.772,
+        "skeletonDuration_ms": 998.794,
         "progressiveBytes": {
-          "500ms": 17219,
-          "1000ms": 18746,
-          "2000ms": 19789,
-          "5000ms": 19789
+          "500ms": 17199,
+          "1000ms": 18726,
+          "2000ms": 19769,
+          "5000ms": 19769
         },
         "progressiveResolved": {
           "500ms": 5,
@@ -94,8 +94,8 @@
       },
       "throughput": {
         "req_s": 24.99,
-        "latency_avg_ms": 1009.592,
-        "latency_p95_ms": 1026.522,
+        "latency_avg_ms": 1009.262,
+        "latency_p95_ms": 1028.939,
         "errors": 0
       }
     }

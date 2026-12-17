@@ -181,31 +181,31 @@ Both applications are configured to be as equivalent as possible:
 
 ## Actual Results
 
-Based on the latest benchmark run (November 20, 2026) (rari v0.17.11):
+Based on the latest benchmark run (December 15, 2026) (rari v0.18.1):
 
 ### Build Performance
 
 | Metric        | rari                | Next.js             | Improvement   |
 | ------------- | ------------------- | ------------------- | ------------- |
-| Build Time    | 0.74s               | 2.63s               | 71.7% faster  |
-| Client Bundle | 367.32 KB (8 files) | 578.37 KB (8 files) | 36.5% smaller |
+| Build Time    | 0.70s               | 1.96s               | 64.3% faster  |
+| Client Bundle | 363.97 KB (8 files) | 580.00 KB (8 files) | 37.2% smaller |
 
 ### Performance Benchmark
 
 | Metric                | rari         | Next.js      | Improvement  |
 | --------------------- | ------------ | ------------ | ------------ |
-| Average Response Time | 0.10ms       | 1.49ms       | 93.0% faster |
-| P95 Latency           | 0.10ms       | 1.57ms       | 93.6% faster |
-| Response Size         | 52,279 bytes | 32,328 bytes | 61.7% larger |
+| Average Response Time | 0.12ms       | 1.28ms       | 90.7% faster |
+| P95 Latency           | 0.14ms       | 1.37ms       | 89.6% faster |
+| Response Size         | 51,997 bytes | 33,233 bytes | 56.5% larger |
 
 ### Load Test Performance (30s duration, 50 concurrent connections)
 
 | Metric          | rari               | Next.js          | Improvement       |
 | --------------- | ------------------ | ---------------- | ----------------- |
-| Throughput      | 104,753.61 req/sec | 1,701.45 req/sec | 6,056.7% higher   |
-| Average Latency | 0.48ms             | 29.40ms          | 98.4% faster      |
-| P95 Latency     | 0.78ms             | 36.17ms          | 97.8% faster      |
-| Total Requests  | 3,143,240          | 51,048           | 6,057.4% more     |
+| Throughput      | 112,967.93 req/sec | 3,025.70 req/sec | 3,633.6% higher   |
+| Average Latency | 0.44ms             | 16.52ms          | 97.3% faster      |
+| P95 Latency     | 0.71ms             | 20.59ms          | 96.6% faster      |
+| Total Requests  | 3,389,810          | 90,782           | 3,634.0% more     |
 | Errors          | 0                  | 0                | 100% success rate |
 | Timeouts        | 0                  | 0                | 100% success rate |
 
@@ -213,15 +213,15 @@ Based on the latest benchmark run (November 20, 2026) (rari v0.17.11):
 
 | Metric              | rari        | Next.js     | Ratio  |
 | ------------------- | ----------- | ----------- | ------ |
-| TTFB                | 1ms         | 12ms        | 11.76x |
-| First content       | 118ms       | 109ms       | 0.93x  |
-| Last byte           | 1020ms      | 1011ms      | 0.99x  |
+| TTFB                | 1ms         | 11ms        | 11.91x |
+| First content       | 112ms       | 108ms       | 0.96x  |
+| Last byte           | 1017ms      | 1010ms      | 0.99x  |
 | Resolved cards      | 10          | 10          | —      |
-| HTTP frames         | 15          | 10          | —      |
-| Gap p95             | 400ms       | 499ms       | 1.25x  |
+| HTTP frames         | 13          | 11          | —      |
+| Gap p95             | 403ms       | 500ms       | 1.24x  |
 | Resolved @500ms     | 5           | 5           | —      |
 | Resolved @1000ms    | 8           | 8           | —      |
-| Throughput (15s/25) | 24.99 req/s | 24.99 req/s | 1.00x  |
+| Throughput (15s/25) | 25.00 req/s | 24.99 req/s | 1.00x  |
 
 ## Running Individual Tests
 
