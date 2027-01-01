@@ -273,6 +273,30 @@ just streamtest-profile
 just buildtest
 ```
 
+### Repeated Runs
+
+```bash
+# Build both apps, run everything 4 times and save the medians
+just benchmark-runs
+
+# Choose the number of runs
+just benchmark-runs 6
+```
+
+This starts and stops both servers for you, so stop any that are already running. Half the runs test Next.js first. The saved results include the hardware and versions they came from.
+
+### Running on Namespace
+
+The **Benchmarks** workflow does the same on a 16-core [Namespace](https://namespace.so) runner. Start it from the Actions tab, or with:
+
+```bash
+gh workflow run benchmarks.yml -f rari-version=0.19.1
+```
+
+When it finishes, the run's summary shows the results and links to a branch you can open as a pull request. Nothing reaches `main` until you merge it.
+
+Only compare results from the same kind of machine. Results from before 2027 don't say which machine they came from.
+
 ### Viewing Results
 
 ```bash

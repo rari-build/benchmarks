@@ -23,6 +23,8 @@ struct Args {
     nextjs_port: u16,
     #[arg(long, default_value = "results")]
     results_dir: PathBuf,
+    #[arg(long, default_value_t = false)]
+    nextjs_first: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -306,6 +308,11 @@ async fn save_results(results: &BenchmarkResults, results_dir: &PathBuf) -> Resu
     Ok(())
 }
 
+async fn pause_between_tests() {
+    println!("\n{}", "Pausing between tests...".dimmed());
+    tokio::time::sleep(Duration::from_secs(2)).await;
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let args = Args::parse();
@@ -331,14 +338,17 @@ async fn main() -> Result<()> {
     println!("{}", "Starting load test in 3 seconds...".dimmed());
     tokio::time::sleep(Duration::from_secs(3)).await;
 
-    let rari_result =
-        run_load_test("rari", args.rari_port, args.duration, args.connections).await?;
-
-    println!("\n{}", "Pausing between tests...".dimmed());
-    tokio::time::sleep(Duration::from_secs(2)).await;
-
-    let nextjs_result =
-        run_load_test("Next.js", args.nextjs_port, args.duration, args.connections).await?;
+    let test_rari = run_load_test("rari", args.rari_port, args.duration, args.connections);
+    let test_nextjs = run_load_test("Next.js", args.nextjs_port, args.duration, args.connections);
+    let (rari_result, nextjs_result) = if args.nextjs_first {
+        let nextjs = test_nextjs.await?;
+        pause_between_tests().await;
+        (test_rari.await?, nextjs)
+    } else {
+        let rari = test_rari.await?;
+        pause_between_tests().await;
+        (rari, test_nextjs.await?)
+    };
 
     display_comparison(&rari_result, &nextjs_result);
 

@@ -25,6 +25,10 @@ path = "src/bin/performance.rs"
 name = "streaming"
 path = "src/bin/streaming.rs"
 
+[[bin]]
+name = "report"
+path = "src/bin/report.rs"
+
 [dependencies]
 tokio = { version = "1.54.1", features = ["full", "process"] }
 anyhow = "1.0.104"

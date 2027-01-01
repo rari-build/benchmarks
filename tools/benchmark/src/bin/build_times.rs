@@ -16,6 +16,10 @@ use tokio::process::Command;
 struct Args {
     #[arg(short, long, default_value = ".")]
     dir: PathBuf,
+    #[arg(long)]
+    results_dir: Option<PathBuf>,
+    #[arg(long, default_value_t = false)]
+    nextjs_first: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -214,9 +218,8 @@ fn display_comparison(rari: &BuildResult, nextjs: &BuildResult) {
     println!("     Errors: {}", nextjs.errors);
 }
 
-async fn save_results(results: &BenchmarkResults, base_dir: &Path) -> Result<()> {
-    let results_dir = base_dir.join("results");
-    fs::create_dir_all(&results_dir).await?;
+async fn save_results(results: &BenchmarkResults, results_dir: &Path) -> Result<()> {
+    fs::create_dir_all(results_dir).await?;
 
     let date = time_utils::format_date(SystemTime::now());
     let filename = results_dir.join(format!("buildtimes-{date}.json"));
@@ -256,8 +259,14 @@ async fn main() -> Result<()> {
     let rari_dir = args.dir.join("apps/rari");
     let nextjs_dir = args.dir.join("apps/nextjs");
 
-    let rari_result = run_build("rari", &rari_dir, "pnpm run build").await?;
-    let nextjs_result = run_build("Next.js", &nextjs_dir, "pnpm run build").await?;
+    let build_rari = run_build("rari", &rari_dir, "pnpm run build");
+    let build_nextjs = run_build("Next.js", &nextjs_dir, "pnpm run build");
+    let (rari_result, nextjs_result) = if args.nextjs_first {
+        let nextjs = build_nextjs.await?;
+        (build_rari.await?, nextjs)
+    } else {
+        (build_rari.await?, build_nextjs.await?)
+    };
 
     display_comparison(&rari_result, &nextjs_result);
 
@@ -267,7 +276,8 @@ async fn main() -> Result<()> {
         nextjs: nextjs_result,
     };
 
-    save_results(&results, &args.dir).await?;
+    let results_dir = args.results_dir.unwrap_or_else(|| args.dir.join("results"));
+    save_results(&results, &results_dir).await?;
 
     println!("\n{}", "🎉 Build comparison completed!".green().bold());
 

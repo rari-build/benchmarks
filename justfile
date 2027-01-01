@@ -84,6 +84,10 @@ benchmark-all:
     just loadtest
     just streamtest
 
+# Build both apps, run everything several times and save the medians (no servers may be running)
+benchmark-runs runs="4":
+    RUNS={{runs}} ./scripts/benchmark-runs.sh
+
 # --- Server commands ---
 
 # Quick test with oha directly (rari)

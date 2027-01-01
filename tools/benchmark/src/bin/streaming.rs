@@ -45,6 +45,9 @@ struct Args {
 
     #[arg(long, default_value = "results")]
     results_dir: PathBuf,
+
+    #[arg(long, default_value_t = false)]
+    nextjs_first: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -787,22 +790,32 @@ async fn main() -> Result<()> {
 
     let timeout = Duration::from_secs(args.timeout);
 
-    let mut rari = profile_target("rari", args.rari_port, args.runs, timeout).await;
-    let mut nextjs = profile_target("Next.js", args.nextjs_port, args.runs, timeout).await;
+    let profile_rari = profile_target("rari", args.rari_port, args.runs, timeout);
+    let profile_nextjs = profile_target("Next.js", args.nextjs_port, args.runs, timeout);
+    let (mut rari, mut nextjs) = if args.nextjs_first {
+        let nextjs = profile_nextjs.await;
+        (profile_rari.await, nextjs)
+    } else {
+        (profile_rari.await, profile_nextjs.await)
+    };
 
     if !args.profile_only {
-        match measure_throughput("rari", args.rari_port, args.duration, args.connections).await {
-            Ok(stats) => rari.throughput = Some(stats),
-            Err(e) => println!("  {} rari throughput failed: {}", "❌".red(), e),
+        let mut targets = [
+            ("rari", args.rari_port, &mut rari),
+            ("Next.js", args.nextjs_port, &mut nextjs),
+        ];
+        if args.nextjs_first {
+            targets.reverse();
         }
-
-        println!("\n{}", "Pausing between throughput tests...".dimmed());
-        tokio::time::sleep(Duration::from_secs(2)).await;
-
-        match measure_throughput("Next.js", args.nextjs_port, args.duration, args.connections).await
-        {
-            Ok(stats) => nextjs.throughput = Some(stats),
-            Err(e) => println!("  {} Next.js throughput failed: {}", "❌".red(), e),
+        for (index, (name, port, result)) in targets.into_iter().enumerate() {
+            if index > 0 {
+                println!("\n{}", "Pausing between throughput tests...".dimmed());
+                tokio::time::sleep(Duration::from_secs(2)).await;
+            }
+            match measure_throughput(name, port, args.duration, args.connections).await {
+                Ok(stats) => result.throughput = Some(stats),
+                Err(e) => println!("  {} {name} throughput failed: {e}", "❌".red()),
+            }
         }
     }
 

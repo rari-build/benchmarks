@@ -23,6 +23,8 @@ struct Args {
     nextjs_port: u16,
     #[arg(long, default_value = "results")]
     results_dir: PathBuf,
+    #[arg(long, default_value_t = false)]
+    nextjs_first: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -350,22 +352,26 @@ async fn main() -> Result<()> {
     println!("\n{}", "Starting benchmark in 3 seconds...".dimmed());
     tokio::time::sleep(Duration::from_secs(3)).await;
 
-    let rari_results = benchmark_framework(
+    let test_rari = benchmark_framework(
         "rari",
         args.rari_port,
         &scenarios,
         args.warmup,
         args.requests,
-    )
-    .await?;
-    let nextjs_results = benchmark_framework(
+    );
+    let test_nextjs = benchmark_framework(
         "Next.js",
         args.nextjs_port,
         &scenarios,
         args.warmup,
         args.requests,
-    )
-    .await?;
+    );
+    let (rari_results, nextjs_results) = if args.nextjs_first {
+        let nextjs = test_nextjs.await?;
+        (test_rari.await?, nextjs)
+    } else {
+        (test_rari.await?, test_nextjs.await?)
+    };
 
     display_comparison(&scenarios, &rari_results, &nextjs_results);
     calculate_summary(&scenarios, &rari_results, &nextjs_results);
