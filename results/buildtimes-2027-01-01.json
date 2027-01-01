@@ -1,0 +1,30 @@
+{
+  "timestamp": "2027-01-01T03:49:50Z",
+  "rari": {
+    "success": true,
+    "duration_ms": 934.014347,
+    "bundle_size": "342.58 kB",
+    "chunk_count": 9,
+    "warnings": 0,
+    "errors": 0
+  },
+  "nextjs": {
+    "success": true,
+    "duration_ms": 2776.9302515,
+    "bundle_size": "580.00 kB",
+    "chunk_count": 8,
+    "warnings": 0,
+    "errors": 0
+  },
+  "environment": {
+    "runner": "Namespace 16x32",
+    "cpu": "AMD EPYC",
+    "cores": 16,
+    "memory_gb": 31,
+    "os": "Linux 7.1.4 x86_64",
+    "node": "v24.21.0",
+    "rari": "0.19.1",
+    "nextjs": "16.5.3",
+    "runs": 8
+  }
+}

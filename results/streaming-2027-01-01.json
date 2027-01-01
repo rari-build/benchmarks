@@ -1,0 +1,100 @@
+{
+  "timestamp": "2027-01-01T04:04:45Z",
+  "config": {
+    "runs": 5,
+    "timeout_secs": 15,
+    "duration_secs": 15,
+    "connections": 25,
+    "profile_only": false
+  },
+  "rari": {
+    "path": "/stream",
+    "runs": 5,
+    "successful": 5,
+    "profile": {
+      "ttfb_ms": 0.4535,
+      "firstContentChunk_ms": 101.66,
+      "lastByte_ms": 1003.7695,
+      "chunks": 10,
+      "resolvedCards": 10,
+      "interChunkGap_ms": {
+        "mean": 111.42500000000001,
+        "p50": 1.6764999999999999,
+        "p95": 498.654,
+        "max": 498.919
+      },
+      "skeletonDuration_ms": 1003.2674999999999,
+      "progressiveBytes": {
+        "500ms": 19290,
+        "1000ms": 20893,
+        "2000ms": 21952,
+        "5000ms": 21952
+      },
+      "progressiveResolved": {
+        "500ms": 5,
+        "1000ms": 8,
+        "2000ms": 10,
+        "5000ms": 10
+      }
+    },
+    "throughput": {
+      "req_s": 25,
+      "latency_avg_ms": 1004.766,
+      "latency_p95_ms": 1008.6669999999999,
+      "errors": 0
+    }
+  },
+  "nextjs": {
+    "path": "/stream",
+    "runs": 5,
+    "successful": 5,
+    "profile": {
+      "ttfb_ms": 2.8475,
+      "firstContentChunk_ms": 102.12,
+      "lastByte_ms": 1002.7080000000001,
+      "chunks": 10,
+      "resolvedCards": 10,
+      "interChunkGap_ms": {
+        "mean": 111.08,
+        "p50": 0.139,
+        "p95": 500.24350000000004,
+        "max": 500.24350000000004
+      },
+      "skeletonDuration_ms": 999.91,
+      "progressiveBytes": {
+        "500ms": 17199,
+        "1000ms": 18726,
+        "2000ms": 19769,
+        "5000ms": 19769
+      },
+      "progressiveResolved": {
+        "500ms": 5,
+        "1000ms": 8,
+        "2000ms": 10,
+        "5000ms": 10
+      }
+    },
+    "throughput": {
+      "req_s": 25,
+      "latency_avg_ms": 1004.279,
+      "latency_p95_ms": 1015.0350000000001,
+      "errors": 0
+    }
+  },
+  "comparison": {
+    "ttfb_ratio": 6.335,
+    "lastByte_ratio": 1,
+    "throughput_ratio": 1
+  },
+  "environment": {
+    "runner": "Namespace 16x32",
+    "cpu": "AMD EPYC",
+    "cores": 16,
+    "memory_gb": 31,
+    "os": "Linux 7.1.4 x86_64",
+    "node": "v24.21.0",
+    "rari": "0.19.1",
+    "nextjs": "16.5.3",
+    "runs": 8
+  }
+}
