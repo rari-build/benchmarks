@@ -2,14 +2,13 @@ catalogMode: prefer
 
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - rari-darwin-arm64@0.18.2
-  - rari-darwin-x64@0.18.2
-  - rari-linux-arm64@0.18.2
-  - rari-linux-x64@0.18.2
-  - rari-win32-arm64@0.18.2
-  - rari-win32-x64@0.18.2
-  - rari@0.18.3
-  - '@rari/lint@0.3.0'
+  - rari-darwin-arm64@0.19.1
+  - rari-darwin-x64@0.19.1
+  - rari-linux-arm64@0.19.1
+  - rari-linux-x64@0.19.1
+  - rari-win32-arm64@0.19.1
+  - rari-win32-x64@0.19.1
+  - rari@0.19.1
 
 shellEmulator: true
 
@@ -25,19 +24,19 @@ packages:
 
 catalogs:
   build:
-    vite-plus: ^1.10.0
+    vite-plus: ^1.12.0
   default:
-    '@rari/lint': ^0.3.0
-    rari: ^0.18.3
+    '@rari/lint': ^0.3.1
+    rari: ^0.19.1
   eslint:
     eslint: ^10.17.0
-    knip: ^6.55.0
+    knip: ^6.59.0
   md:
-    markdown-it: ^15.0.3
+    markdown-it: ^15.3.0
   nextjs:
-    next: ^16.5.1
+    next: ^16.5.3
   react:
-    '@types/react': ^19.3.3
+    '@types/react': ^19.3.4
     '@types/react-dom': ^19.3.0
     react: ^19.3.1
     react-dom: ^19.3.1
@@ -49,7 +48,7 @@ catalogs:
     '@types/node': ^26.6.12
     # https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0
     typescript: npm:@typescript/typescript6@^6.0.2
-    typescript-7: npm:typescript@^7.0.2
+    typescript-7: npm:typescript@^7.1.2
 
 allowBuilds:
   sharp: true

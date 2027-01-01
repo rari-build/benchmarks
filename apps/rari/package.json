@@ -1,11 +1,11 @@
 {
   "name": "benchmark-rari-app",
-  "type": "module",
   "version": "0.1.0",
   "private": true,
   "description": "rari Benchmark Application",
-  "author": "Ryan Skinner",
   "license": "MIT",
+  "author": "Ryan Skinner",
+  "type": "module",
   "scripts": {
     "build": "rari build",
     "dev": "rari dev",

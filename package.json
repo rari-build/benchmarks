@@ -1,9 +1,8 @@
 {
   "name": "rari-nextjs-benchmarks",
-  "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.29.0",
   "description": "Performance benchmarks for rari vs Next.js comparison",
+  "type": "module",
   "scripts": {
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
@@ -18,5 +17,6 @@
     "knip": "catalog:eslint",
     "typescript": "catalog:typescript",
     "vite-plus": "catalog:build"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
