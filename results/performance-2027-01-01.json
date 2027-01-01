@@ -1,0 +1,45 @@
+{
+  "timestamp": "2027-01-01T03:02:48Z",
+  "rari": {
+    "Homepage (All Components)": {
+      "min": 0.119,
+      "max": 0.3225,
+      "avg": 0.1385,
+      "p50": 0.126,
+      "p95": 0.157,
+      "p99": 0.157,
+      "avgSize": 56118,
+      "errors": 0,
+      "successRate": 100
+    }
+  },
+  "nextjs": {
+    "Homepage (All Components)": {
+      "min": 1.4275,
+      "max": 1.915,
+      "avg": 1.5785,
+      "p50": 1.5465,
+      "p95": 1.7485,
+      "p99": 1.7485,
+      "avgSize": 37742,
+      "errors": 0,
+      "successRate": 100
+    }
+  },
+  "summary": {
+    "testRequests": 20,
+    "warmupRequests": 50,
+    "scenarios": 1
+  },
+  "environment": {
+    "runner": "Namespace 16x32",
+    "cpu": "AMD EPYC",
+    "cores": 16,
+    "memory_gb": 31,
+    "os": "Linux 7.1.4 x86_64",
+    "node": "v24.21.0",
+    "rari": "0.18.3",
+    "nextjs": "16.5.1",
+    "runs": 2
+  }
+}

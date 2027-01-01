@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-15T22:02:16Z",
+  "timestamp": "2027-01-01T03:04:37Z",
   "rari": {
     "Homepage (All Components)": {
-      "min": 0.076,
-      "max": 0.461,
-      "avg": 0.119,
-      "p50": 0.102,
-      "p95": 0.142,
-      "p99": 0.142,
-      "avgSize": 51997,
+      "min": 0.119,
+      "max": 0.3225,
+      "avg": 0.1385,
+      "p50": 0.126,
+      "p95": 0.157,
+      "p99": 0.157,
+      "avgSize": 56118,
       "errors": 0,
       "successRate": 100
     },
@@ -17,23 +17,23 @@
       "runs": 5,
       "successful": 5,
       "profile": {
-        "ttfb_ms": 0.925,
-        "firstContentChunk_ms": 112.411,
-        "lastByte_ms": 1016.609,
-        "chunks": 13,
+        "ttfb_ms": 0.439,
+        "firstContentChunk_ms": 102.011,
+        "lastByte_ms": 1003.3905,
+        "chunks": 9.5,
         "resolvedCards": 10,
         "interChunkGap_ms": {
-          "mean": 84.81,
-          "p50": 0.691,
-          "p95": 402.804,
-          "max": 498.867
+          "mean": 121.705,
+          "p50": 1.5995,
+          "p95": 499.1375,
+          "max": 499.455
         },
-        "skeletonDuration_ms": 1015.664,
+        "skeletonDuration_ms": 1002.8599999999999,
         "progressiveBytes": {
-          "500ms": 19301,
-          "1000ms": 20844,
-          "2000ms": 22059,
-          "5000ms": 22059
+          "500ms": 19353,
+          "1000ms": 20897,
+          "2000ms": 21985.5,
+          "5000ms": 21985.5
         },
         "progressiveResolved": {
           "500ms": 5,
@@ -43,22 +43,22 @@
         }
       },
       "throughput": {
-        "req_s": 25.0,
-        "latency_avg_ms": 1007.72,
-        "latency_p95_ms": 1015.481,
+        "req_s": 25,
+        "latency_avg_ms": 1005.0160000000001,
+        "latency_p95_ms": 1010.259,
         "errors": 0
       }
     }
   },
   "nextjs": {
     "Homepage (All Components)": {
-      "min": 1.211,
-      "max": 1.697,
-      "avg": 1.283,
-      "p50": 1.249,
-      "p95": 1.37,
-      "p99": 1.37,
-      "avgSize": 33233,
+      "min": 1.4275,
+      "max": 1.915,
+      "avg": 1.5785,
+      "p50": 1.5465,
+      "p95": 1.7485,
+      "p99": 1.7485,
+      "avgSize": 37742,
       "errors": 0,
       "successRate": 100
     },
@@ -67,18 +67,18 @@
       "runs": 5,
       "successful": 5,
       "profile": {
-        "ttfb_ms": 11.013,
-        "firstContentChunk_ms": 107.684,
-        "lastByte_ms": 1009.947,
-        "chunks": 11,
+        "ttfb_ms": 3.9735,
+        "firstContentChunk_ms": 102.51050000000001,
+        "lastByte_ms": 1003.175,
+        "chunks": 9.5,
         "resolvedCards": 10,
         "interChunkGap_ms": {
-          "mean": 99.88,
-          "p50": 0.661,
-          "p95": 500.083,
-          "max": 500.083
+          "mean": 117.91499999999999,
+          "p50": 0.1895,
+          "p95": 500.0095,
+          "max": 500.0095
         },
-        "skeletonDuration_ms": 998.794,
+        "skeletonDuration_ms": 999.123,
         "progressiveBytes": {
           "500ms": 17199,
           "1000ms": 18726,
@@ -93,9 +93,9 @@
         }
       },
       "throughput": {
-        "req_s": 24.99,
-        "latency_avg_ms": 1009.262,
-        "latency_p95_ms": 1028.939,
+        "req_s": 25,
+        "latency_avg_ms": 1004.4965,
+        "latency_p95_ms": 1017.7915,
         "errors": 0
       }
     }
@@ -104,5 +104,16 @@
     "testRequests": 20,
     "warmupRequests": 50,
     "scenarios": 2
+  },
+  "environment": {
+    "runner": "Namespace 16x32",
+    "cpu": "AMD EPYC",
+    "cores": 16,
+    "memory_gb": 31,
+    "os": "Linux 7.1.4 x86_64",
+    "node": "v24.21.0",
+    "rari": "0.18.3",
+    "nextjs": "16.5.1",
+    "runs": 2
   }
 }
