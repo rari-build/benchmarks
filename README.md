@@ -181,47 +181,49 @@ Both applications are configured to be as equivalent as possible:
 
 ## Actual Results
 
-Based on the latest benchmark run (December 15, 2026) (rari v0.18.1):
+Based on the benchmark run from January 1, 2027, with rari v0.19.1 and Next.js v16.5.3. It ran on a 16-core AMD EPYC Linux machine from Namespace, and the numbers are medians of 8 runs.
+
+Each framework runs as one server process with its default settings. rari uses every core from that process, while `next start` runs JavaScript on a single thread, so the throughput gap grows with the number of cores.
 
 ### Build Performance
 
 | Metric        | rari                | Next.js             | Improvement   |
 | ------------- | ------------------- | ------------------- | ------------- |
-| Build Time    | 0.70s               | 1.96s               | 64.3% faster  |
-| Client Bundle | 363.97 KB (8 files) | 580.00 KB (8 files) | 37.2% smaller |
+| Build Time    | 0.93s               | 2.78s               | 66.4% faster  |
+| Client Bundle | 342.58 KB (9 files) | 580.00 KB (8 files) | 40.9% smaller |
 
 ### Performance Benchmark
 
 | Metric                | rari         | Next.js      | Improvement  |
 | --------------------- | ------------ | ------------ | ------------ |
-| Average Response Time | 0.12ms       | 1.28ms       | 90.7% faster |
-| P95 Latency           | 0.14ms       | 1.37ms       | 89.6% faster |
-| Response Size         | 51,997 bytes | 33,233 bytes | 56.5% larger |
+| Average Response Time | 0.16ms       | 1.54ms       | 89.3% faster |
+| P95 Latency           | 0.17ms       | 1.69ms       | 90.0% faster |
+| Response Size         | 52,918 bytes | 37,454 bytes | 41.3% larger |
 
 ### Load Test Performance (30s duration, 50 concurrent connections)
 
 | Metric          | rari               | Next.js          | Improvement       |
 | --------------- | ------------------ | ---------------- | ----------------- |
-| Throughput      | 112,967.93 req/sec | 3,025.70 req/sec | 3,633.6% higher   |
-| Average Latency | 0.44ms             | 16.52ms          | 97.3% faster      |
-| P95 Latency     | 0.71ms             | 20.59ms          | 96.6% faster      |
-| Total Requests  | 3,389,810          | 90,782           | 3,634.0% more     |
+| Throughput      | 177,111.58 req/sec | 1,768.19 req/sec | 9,916.5% higher   |
+| Average Latency | 0.28ms             | 28.29ms          | 99.0% faster      |
+| P95 Latency     | 0.63ms             | 35.52ms          | 98.2% faster      |
+| Total Requests  | 5,314,278          | 53,050           | 9,917.5% more     |
 | Errors          | 0                  | 0                | 100% success rate |
 | Timeouts        | 0                  | 0                | 100% success rate |
 
 ### Streaming Suspense (`/stream`)
 
-| Metric              | rari        | Next.js     | Ratio  |
-| ------------------- | ----------- | ----------- | ------ |
-| TTFB                | 1ms         | 11ms        | 11.91x |
-| First content       | 112ms       | 108ms       | 0.96x  |
-| Last byte           | 1017ms      | 1010ms      | 0.99x  |
-| Resolved cards      | 10          | 10          | —      |
-| HTTP frames         | 13          | 11          | —      |
-| Gap p95             | 403ms       | 500ms       | 1.24x  |
-| Resolved @500ms     | 5           | 5           | —      |
-| Resolved @1000ms    | 8           | 8           | —      |
-| Throughput (15s/25) | 25.00 req/s | 24.99 req/s | 1.00x  |
+| Metric              | rari        | Next.js     | Ratio |
+| ------------------- | ----------- | ----------- | ----- |
+| TTFB                | 0.45ms      | 2.85ms      | 6.28x |
+| First content       | 102ms       | 102ms       | 1.00x |
+| Last byte           | 1004ms      | 1003ms      | 1.00x |
+| Resolved cards      | 10          | 10          | —     |
+| HTTP frames         | 10          | 10          | —     |
+| Gap p95             | 499ms       | 500ms       | 1.00x |
+| Resolved @500ms     | 5           | 5           | —     |
+| Resolved @1000ms    | 8           | 8           | —     |
+| Throughput (15s/25) | 25.00 req/s | 25.00 req/s | 1.00x |
 
 ## Running Individual Tests
 
